@@ -1,0 +1,12 @@
+{
+  "name": "personal-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture:references": "node scripts/capture-references.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}
