@@ -112,29 +112,4 @@
     tick();
     setInterval(tick, 1000);
   }
-
-  /* ---------- click-to-copy email ---------- */
-
-  const EMAIL = "anton.c.johansson@gmail.com";
-  const copyBtn = document.querySelector(".js-copy");
-  if (copyBtn) {
-    const hint = copyBtn.querySelector(".js-copy-hint");
-    let revert = null;
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(EMAIL);
-        hint.dataset.text = "Copied — ok";
-        hint.textContent = "Copied — ok";
-        scramble(hint, 300);
-        clearTimeout(revert);
-        revert = setTimeout(() => {
-          hint.dataset.text = "Click to copy";
-          hint.textContent = "Click to copy";
-          scramble(hint, 300);
-        }, 1800);
-      } catch (err) {
-        window.location.href = `mailto:${EMAIL}`;
-      }
-    });
-  }
 })();
