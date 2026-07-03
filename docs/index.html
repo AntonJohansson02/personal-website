@@ -1,19 +1,455 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Personal Website</title>
+    <title>Anton Johansson — Data Scientist &amp; AI Engineer</title>
     <meta
       name="description"
-      content="A minimal GitHub Pages starter for a personal website."
+      content="Anton Johansson — M.Sc. Data Science &amp; AI at Chalmers, AI engineer intern at AstraZeneca. Gothenburg, Sweden."
     >
+    <meta property="og:title" content="Anton Johansson — Data Scientist &amp; AI Engineer">
+    <meta property="og:description" content="M.Sc. Data Science &amp; AI at Chalmers. Currently deploying AI agents at AstraZeneca.">
+    <meta property="og:url" content="https://antonjohansson02.github.io/personal-website/">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23191813'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='48' fill='%23f6f4ee' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
   </head>
   <body>
-    <main class="page">
-      <h1>Personal Website</h1>
-      <p>This placeholder confirms the GitHub Pages backbone is working.</p>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top" data-scramble-hover>Anton Johansson</a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#work" data-scramble-hover style="--pop:var(--c1)">Work</a>
+          <a href="#education" class="nav-xtra" data-scramble-hover style="--pop:var(--c3)">Education</a>
+          <a href="#projects" class="nav-xtra" data-scramble-hover style="--pop:var(--c4)">Projects</a>
+          <a href="#about" data-scramble-hover style="--pop:var(--c7)">About</a>
+          <a href="#contact" data-scramble-hover style="--pop:var(--c5)">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="wrap">
+          <p class="micro hero-kicker" data-reveal>Portfolio — Data Scientist &amp; AI Engineer</p>
+          <h1 class="hero-name">
+            <span class="hero-line" data-scramble>Anton</span>
+            <span class="hero-line" data-scramble>Johansson</span>
+          </h1>
+          <p class="lede" data-reveal>
+            M.Sc. in Data Science &amp;&nbsp;AI at Chalmers. Currently deploying
+            AI&nbsp;agents at AstraZeneca. Previously GenAI features at SAS and
+            supply chain at Volvo&nbsp;Cars.
+          </p>
+          <p class="status" data-reveal>
+            <span class="dot" aria-hidden="true"></span>
+            Open to full-time roles — graduating June 2027
+          </p>
+          <p class="micro hero-meta" data-reveal>
+            Gothenburg, Sweden — <span class="js-clock">--:--:--</span> local
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 01 EXPERIENCE ============ -->
+      <section class="index" id="work">
+        <header class="index-head" data-reveal>
+          <div class="wrap index-head-in">
+            <h2 class="micro"><span class="s-num">[01]</span> Experience</h2>
+            <span class="micro s-count">[03]</span>
+          </div>
+        </header>
+
+        <article class="entry" style="--pop:var(--c1)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-az">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">AstraZeneca</span>
+            <span class="role">Associate AI Engineer Intern</span>
+            <span class="date">2025–26</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-az">
+            <div class="entry-inner">
+              <p>
+                Deploying AI agents on AstraZeneca&rsquo;s internal platform —
+                building, shipping and operating them in production with
+                Kubernetes, Argo&nbsp;CD, Langflow and Weights&nbsp;&amp;&nbsp;Biases.
+              </p>
+              <p class="tags micro">AI agents · Kubernetes · Argo CD · Langflow · W&amp;B</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c2)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-sas">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">SAS Institute</span>
+            <span class="role">Technical Consultant Intern</span>
+            <span class="date">2025</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-sas">
+            <div class="entry-inner">
+              <p>
+                Relocated to Heidelberg, Germany for six months. Led development
+                of LLM summarization and chat-based deep-dive features for the
+                SAS Anti-Money-Laundering solution — connecting Visual
+                Investigator, Intelligent Decisioning and Visual Analytics with
+                Python and JavaScript. Delivered customer demos that validated
+                the product direction, and spoke on the SAS Global Intern Panel.
+              </p>
+              <p class="tags micro">GenAI · Python · JavaScript · SAS Viya</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c3)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-volvo">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Volvo Cars</span>
+            <span class="role">Supply Chain Coordinator</span>
+            <span class="date">2022–24</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-volvo">
+            <div class="entry-inner">
+              <p>
+                Three summers at the aftermarket central distribution center.
+                Managed high-security assortments, lifted service rate from 89%
+                to 91%, coordinated a cross-functional tool recall with R&amp;D
+                and suppliers, and wrote Python scripts that streamlined
+                supply-chain reporting.
+              </p>
+              <p class="tags micro">Supply chain · Python · Procurement</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 02 EDUCATION ============ -->
+      <section class="index" id="education">
+        <header class="index-head" data-reveal>
+          <div class="wrap index-head-in">
+            <h2 class="micro"><span class="s-num">[02]</span> Education</h2>
+            <span class="micro s-count">[02]</span>
+          </div>
+        </header>
+
+        <article class="entry" style="--pop:var(--c4)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-chalmers">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Chalmers University of Technology</span>
+            <span class="role">M.Sc. Data Science &amp; AI</span>
+            <span class="date">2021–27</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-chalmers">
+            <div class="entry-inner">
+              <p>
+                GPA 4.3/5. B.Sc. in Industrial Engineering and Management — the
+                engineering-plus-business foundation under the data science.
+                Corporate relations, case and travel committees alongside.
+              </p>
+              <p class="tags micro">GPA 4.3/5 · Gothenburg</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c5)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-tsinghua">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Tsinghua University</span>
+            <span class="role">Exchange — Computer Science</span>
+            <span class="date">2024–25</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-tsinghua">
+            <div class="entry-inner">
+              <p>
+                GPA 3.7/4. A semester in Beijing at China&rsquo;s top technical
+                university — Machine Learning, Big Data Intelligence, Software
+                Project Management, Logistics &amp; Supply Chain Management and
+                Elementary Chinese.
+              </p>
+              <p class="tags micro">GPA 3.7/4 · Beijing</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 03 PROJECTS & RESEARCH ============ -->
+      <section class="index" id="projects">
+        <header class="index-head" data-reveal>
+          <div class="wrap index-head-in">
+            <h2 class="micro"><span class="s-num">[03]</span> Projects &amp; Research</h2>
+            <span class="micro s-count">[03]</span>
+          </div>
+        </header>
+
+        <article class="entry" style="--pop:var(--c6)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-lowres">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Fine-Tuning for Low-Resource Languages</span>
+            <span class="role">Publication — Tsinghua University</span>
+            <span class="date">2025</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-lowres">
+            <div class="entry-inner">
+              <p>
+                A generalizable method for preparing culturally relevant
+                datasets and post-training Gemma&nbsp;2 — improving LLM
+                performance for an underrepresented language, so others can
+                unlock generative AI in their own language and preserve their
+                cultural heritage.
+              </p>
+              <p class="tags micro">LLM · Gemma 2 · Post-training</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c7)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-aml">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">AML Summarization &amp; Chat</span>
+            <span class="role">GenAI features — SAS</span>
+            <span class="date">2025</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-aml">
+            <div class="entry-inner">
+              <p>
+                Modernized the investigator experience in SAS Anti-Money
+                Laundering with LLM case summaries and conversational
+                deep-dives. Validated with customers in live demos.
+              </p>
+              <p class="tags micro">GenAI · UX · Anti-money laundering</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c1)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-thesis">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Cross-Border M&amp;As</span>
+            <span class="role">Bachelor thesis — Chalmers</span>
+            <span class="date">2024</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-thesis">
+            <div class="entry-inner">
+              <p>
+                Pivotal factors in cross-border M&amp;As — a study of the
+                elements, trends and strategies behind successful deals.
+                Department of Technology Management and Economics.
+              </p>
+              <p class="tags micro">Strategy · M&amp;A</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 04 LEADERSHIP & AWARDS ============ -->
+      <section class="index" id="leadership">
+        <header class="index-head" data-reveal>
+          <div class="wrap index-head-in">
+            <h2 class="micro"><span class="s-num">[04]</span> Leadership &amp; Awards</h2>
+            <span class="micro s-count">[04]</span>
+          </div>
+        </header>
+
+        <article class="entry" style="--pop:var(--c2)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-nova">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Nova 111 Student List</span>
+            <span class="role">Top 111 students in Sweden</span>
+            <span class="date">2026</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-nova">
+            <div class="entry-inner">
+              <p>
+                Named one of Sweden&rsquo;s 111 most promising students by Nova,
+                selected nationwide across all fields.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c3)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-times">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">TIMES Case Competition</span>
+            <span class="role">3rd of 350 teams — Brussels final</span>
+            <span class="date">2024</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-times">
+            <div class="entry-inner">
+              <p>
+                Third of 350 teams from Europe&rsquo;s top universities in
+                ESTIEM&rsquo;s Tournament in Management and Engineering Skills.
+                Won one of the two cases in the final.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c4)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-case">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">Chalmers Case Group</span>
+            <span class="role">President</span>
+            <span class="date">2023–24</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-case">
+            <div class="entry-inner">
+              <p>
+                Led a team of five organizing case competitions and workshops —
+                30 teams locally, 350+ across Europe. Negotiated multi-year
+                sponsorships with BCG, Bain and ADL worth $12,500.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" style="--pop:var(--c5)" data-reveal>
+          <button class="entry-head wrap" aria-expanded="false" aria-controls="x-estiem">
+            <svg class="ico arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1v5.5h6"/><path d="M6.6 3.8 9.4 6.5 6.6 9.2"/></svg>
+            <span class="title">ESTIEM</span>
+            <span class="role">Head of Events — Local Group Gothenburg</span>
+            <span class="date">2022</span>
+            <span class="toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" id="x-estiem">
+            <div class="entry-inner">
+              <p>
+                Organized events and travel for the Gothenburg local group,
+                welcoming European students to Sweden throughout the year.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 05 ABOUT ============ -->
+      <section class="index" id="about">
+        <header class="index-head" data-reveal>
+          <div class="wrap index-head-in">
+            <h2 class="micro"><span class="s-num">[05]</span> About</h2>
+            <span class="micro s-count">[AJ]</span>
+          </div>
+        </header>
+
+        <div class="wrap about">
+          <div class="about-text" data-reveal>
+            <p class="about-lede">
+              I like building things that ship — AI agents at AstraZeneca,
+              GenAI features for anti-money-laundering at SAS, supply-chain
+              tooling at Volvo Cars. I started in industrial engineering, which
+              is why I care about the business case as much as the model.
+            </p>
+            <p class="about-lede">
+              Outside work: tennis, skiing, travelling and making music.
+            </p>
+
+            <h3 class="micro about-label">Stack</h3>
+            <ul class="chips">
+              <li class="chip" style="--pop:var(--c1)" data-scramble-hover>Python</li>
+              <li class="chip" style="--pop:var(--c2)" data-scramble-hover>PyTorch</li>
+              <li class="chip" style="--pop:var(--c3)" data-scramble-hover>SQL</li>
+              <li class="chip" style="--pop:var(--c4)" data-scramble-hover>Java</li>
+              <li class="chip" style="--pop:var(--c5)" data-scramble-hover>JavaScript</li>
+              <li class="chip" style="--pop:var(--c6)" data-scramble-hover>Kubernetes</li>
+              <li class="chip" style="--pop:var(--c7)" data-scramble-hover>Argo CD</li>
+              <li class="chip" style="--pop:var(--c1)" data-scramble-hover>Git</li>
+              <li class="chip" style="--pop:var(--c2)" data-scramble-hover>SAS 9.4</li>
+              <li class="chip" style="--pop:var(--c3)" data-scramble-hover>W&amp;B</li>
+            </ul>
+
+            <h3 class="micro about-label">Languages</h3>
+            <ul class="langs">
+              <li><span>Swedish</span><span class="lang-level">Native</span></li>
+              <li><span>English</span><span class="lang-level">Fluent</span></li>
+              <li><span>French</span><span class="lang-level">Conversational</span></li>
+              <li><span>Chinese</span><span class="lang-level">Beginner</span></li>
+            </ul>
+          </div>
+
+          <figure class="portrait" data-reveal>
+            <img
+              src="assets/portrait.jpg"
+              alt="Portrait of Anton Johansson"
+              onerror="this.closest('.portrait').classList.add('missing')"
+            >
+            <span class="portrait-note micro" aria-hidden="true">
+              portrait.jpg<br>add to docs/assets/
+            </span>
+            <figcaption class="micro portrait-cap">Gothenburg — 57.7°N 11.9°E</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ 06 CONTACT ============ -->
+      <section class="index" id="contact">
+        <header class="index-head" data-reveal>
+          <div class="wrap index-head-in">
+            <h2 class="micro"><span class="s-num">[06]</span> Contact</h2>
+            <span class="micro s-count status-inline"><span class="dot" aria-hidden="true"></span> Open to full-time roles</span>
+          </div>
+        </header>
+
+        <article class="entry" style="--pop:var(--c6)" data-reveal>
+          <button class="entry-head wrap js-copy" type="button">
+            <svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="6.5" height="6.5"/><path d="M4 10.5h6.5V4"/></svg>
+            <span class="title">Email</span>
+            <span class="role">anton.c.johansson@gmail.com</span>
+            <span class="date js-copy-hint">Click to copy</span>
+            <span class="toggle" aria-hidden="true">⌗</span>
+          </button>
+        </article>
+
+        <article class="entry" style="--pop:var(--c7)" data-reveal>
+          <a class="entry-head wrap" href="https://github.com/AntonJohansson02" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3"/><path d="M4.5 3H9v4.5"/></svg>
+            <span class="title">GitHub</span>
+            <span class="role">@AntonJohansson02</span>
+            <span class="date">github.com</span>
+            <span class="toggle" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <!-- TODO: uncomment and set your LinkedIn URL
+        <article class="entry" style="--pop:var(--c4)" data-reveal>
+          <a class="entry-head wrap" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3"/><path d="M4.5 3H9v4.5"/></svg>
+            <span class="title">LinkedIn</span>
+            <span class="role">Anton Johansson</span>
+            <span class="date">linkedin.com</span>
+            <span class="toggle" aria-hidden="true">↗</span>
+          </a>
+        </article>
+        -->
+      </section>
     </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span class="micro">© 2026 Anton Johansson</span>
+        <span class="micro foot-clock">Gothenburg — <span class="js-clock">--:--:--</span></span>
+        <a class="micro" href="#top" data-scramble-hover>Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script src="assets/site.js" defer></script>
   </body>
 </html>

@@ -30,7 +30,10 @@ docs/
   404.html
   assets/
     styles.css
+    site.js
+    portrait.jpg   <- add this file to show the photo in the About section
 ```
 
-Replace the placeholder HTML in `docs/index.html` when you are ready to build
-the actual website.
+The site is a single-page "index sheet" portfolio: paper-white base, hairline
+rows, text scramble animations, and per-row color pops on hover. All content
+lives in `docs/index.html`; interactions live in `docs/assets/site.js`.
