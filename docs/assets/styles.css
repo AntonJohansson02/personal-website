@@ -369,6 +369,102 @@ section[id] { scroll-margin-top: 4.5rem; }
   }
 }
 
+/* ---------- profile map ---------- */
+
+.map-wrap {
+  padding-block: clamp(1.5rem, 4vh, 2.75rem) 0.25rem;
+}
+
+.map-fig { margin: 0; }
+
+.map-plot { position: relative; }
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map .grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.map .axis {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.map-axis {
+  position: absolute;
+  color: var(--faint);
+  pointer-events: none;
+}
+.map-axis-y { top: 1%; left: calc(32 / 720 * 100% + 10px); }
+.map-axis-x { bottom: calc((1 - 412 / 460) * 100% + 8px); right: calc((1 - 688 / 720) * 100%); }
+
+.pt {
+  cursor: pointer;
+  outline: none;
+}
+.pt-hit { fill: transparent; }
+.pt-sq {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.2s, stroke 0.2s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.map-wrap.in .pt-sq {
+  animation: ptin 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 65ms + 0.3s);
+}
+@keyframes ptin {
+  from { transform: scale(0); }
+}
+.pt:hover .pt-sq,
+.pt:focus-visible .pt-sq,
+.pt.on .pt-sq {
+  fill: var(--pc);
+  stroke: var(--pc);
+  transform: scale(1.4);
+}
+
+.xhair line {
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+.xhair { transition: opacity 0.2s; }
+
+.map-cap {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0.9rem 0 0;
+  min-height: 1.4em;
+  color: var(--faint);
+}
+.map-swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--sw, transparent);
+  transition: background-color 0.2s;
+}
+.map-cap.live { color: var(--ink); }
+
+/* row flash after jumping from the map */
+.entry.flash > .entry-head {
+  animation: rowflash 1.5s ease-out;
+}
+@keyframes rowflash {
+  0%, 30% { background-color: color-mix(in srgb, var(--pop) 12%, transparent); }
+  100% { background-color: transparent; }
+}
+
 /* ---------- about ---------- */
 
 .about {
