@@ -97,15 +97,15 @@
   /* ---------- profile map ---------- */
 
   const MAP_POINTS = [
-    { row: "row-az", name: "AstraZeneca", detail: "Associate AI Engineer Intern · 2025–26", x: 88, y: 34, color: "var(--c1)" },
-    { row: "row-sas", name: "SAS Institute", detail: "Technical Consultant Intern · 2025", x: 68, y: 56, color: "var(--c2)" },
-    { row: "row-volvo", name: "Volvo Cars", detail: "Supply Chain Coordinator · 2022–24", x: 36, y: 62, color: "var(--c3)" },
-    { row: "row-chalmers", name: "Chalmers", detail: "M.Sc. Data Science & AI · 2021–27", x: 62, y: 46, color: "var(--c4)" },
-    { row: "row-tsinghua", name: "Tsinghua", detail: "Exchange, Computer Science · 2024–25", x: 84, y: 22, color: "var(--c5)" },
-    { row: "row-case", name: "Chalmers Case Group", detail: "President · 2023–24", x: 18, y: 88, color: "var(--c4)" },
-    { row: "row-times", name: "TIMES Case Competition", detail: "3rd of 350 teams · 2024", x: 30, y: 84, color: "var(--c3)" },
-    { row: "row-research", name: "LLM Fine-Tuning Research", detail: "Publication, Tsinghua · 2025", x: 94, y: 18, color: "var(--c6)" },
-    { row: "row-thesis", name: "Cross-Border M&As", detail: "Bachelor thesis · 2024", x: 26, y: 72, color: "var(--c1)" },
+    { row: "row-az", name: "AstraZeneca", short: "AstraZeneca", detail: "Associate AI Engineer Intern · 2025–26", x: 88, y: 34, color: "var(--c1)" },
+    { row: "row-sas", name: "SAS Institute", short: "SAS", detail: "Technical Consultant Intern · 2025", x: 68, y: 56, color: "var(--c2)" },
+    { row: "row-volvo", name: "Volvo Cars", short: "Volvo", detail: "Supply Chain Coordinator · 2022–24", x: 36, y: 62, color: "var(--c3)" },
+    { row: "row-chalmers", name: "Chalmers", short: "Chalmers", detail: "M.Sc. Data Science & AI · 2021–27", x: 62, y: 46, color: "var(--c4)" },
+    { row: "row-tsinghua", name: "Tsinghua", short: "Tsinghua", detail: "Exchange, Computer Science · 2024–25", x: 84, y: 22, color: "var(--c5)", labelSide: "left" },
+    { row: "row-case", name: "Chalmers Case Group", short: "Case Group", detail: "President · 2023–24", x: 18, y: 88, color: "var(--c4)" },
+    { row: "row-times", name: "TIMES Case Competition", short: "TIMES", detail: "3rd of 350 teams · 2024", x: 30, y: 84, color: "var(--c3)" },
+    { row: "row-research", name: "LLM Fine-Tuning Research", short: "Research", detail: "Publication, Tsinghua · 2025", x: 94, y: 18, color: "var(--c6)" },
+    { row: "row-thesis", name: "Cross-Border M&As", short: "M&A Thesis", detail: "Bachelor thesis · 2024", x: 26, y: 72, color: "var(--c1)" },
   ];
 
   const mapPoints = document.querySelector(".js-map-points");
@@ -169,11 +169,14 @@
       g.style.setProperty("--pc", p.color);
       g.style.setProperty("--i", i);
 
+      const left = p.labelSide === "left";
+      const lblW = p.short.length * 7 + 14; // approx label width at 11px mono
+
       const hit = document.createElementNS(NS, "rect");
       hit.setAttribute("class", "pt-hit");
-      hit.setAttribute("x", X(p.x) - 22);
+      hit.setAttribute("x", left ? X(p.x) - 22 - lblW : X(p.x) - 22);
       hit.setAttribute("y", Y(p.y) - 22);
-      hit.setAttribute("width", 44);
+      hit.setAttribute("width", 44 + lblW);
       hit.setAttribute("height", 44);
 
       const sq = document.createElementNS(NS, "rect");
@@ -183,7 +186,14 @@
       sq.setAttribute("width", 9);
       sq.setAttribute("height", 9);
 
-      g.append(hit, sq);
+      const lbl = document.createElementNS(NS, "text");
+      lbl.setAttribute("class", "pt-label");
+      lbl.setAttribute("x", left ? X(p.x) - 11 : X(p.x) + 11);
+      lbl.setAttribute("y", Y(p.y) + 3.5);
+      lbl.setAttribute("text-anchor", left ? "end" : "start");
+      lbl.textContent = p.short.toUpperCase();
+
+      g.append(hit, sq, lbl);
       g.addEventListener("pointerenter", () => activate(p));
       g.addEventListener("pointerleave", deactivate);
       g.addEventListener("focus", () => activate(p));

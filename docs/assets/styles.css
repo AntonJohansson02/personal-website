@@ -375,7 +375,11 @@ section[id] { scroll-margin-top: 4.5rem; }
   padding-block: clamp(1.5rem, 4vh, 2.75rem) 0.25rem;
 }
 
-.map-fig { margin: 0; }
+.map-fig {
+  margin: 0;
+  /* fits header + chart + caption in one laptop screen */
+  max-width: min(100%, 780px);
+}
 
 .map-plot { position: relative; }
 
@@ -398,7 +402,10 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 .map-axis {
   position: absolute;
-  color: var(--faint);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   pointer-events: none;
 }
 .map-axis-y { top: 1%; left: calc(32 / 720 * 100% + 10px); }
@@ -430,6 +437,25 @@ section[id] { scroll-margin-top: 4.5rem; }
   fill: var(--pc);
   stroke: var(--pc);
   transform: scale(1.4);
+}
+
+.pt-label {
+  fill: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  pointer-events: none;
+  transition: fill 0.2s;
+}
+.map-wrap.in .pt-label {
+  animation: lblin 0.5s ease backwards;
+  animation-delay: calc(var(--i) * 65ms + 0.5s);
+}
+@keyframes lblin {
+  from { opacity: 0; }
+}
+.pt:hover .pt-label,
+.pt:focus-visible .pt-label {
+  fill: var(--pc);
 }
 
 .xhair line {
@@ -620,6 +646,10 @@ section[id] { scroll-margin-top: 4.5rem; }
     grid-template-columns: 1fr;
   }
   .portrait { max-width: 320px; }
+
+  /* labels would render ~5px at phone width; the readout carries identity there */
+  .pt-label { display: none; }
+  .map-axis { font-size: 0.6875rem; }
 
   .foot-clock { display: none; }
 }
