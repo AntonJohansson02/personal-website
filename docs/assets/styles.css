@@ -387,6 +387,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible; /* labels may extend slightly past the plot edge */
 }
 
 .map .grid line {
@@ -647,9 +648,20 @@ section[id] { scroll-margin-top: 4.5rem; }
   }
   .portrait { max-width: 320px; }
 
-  /* labels would render ~5px at phone width; the readout carries identity there */
-  .pt-label { display: none; }
+  /* SVG text scales with the chart, so counter-scale the labels on phones
+     and center them below each point where they stay collision-free */
+  .pt-label {
+    font-size: 19px;
+    text-anchor: middle;
+  }
+  .pt-label.lbl-r { transform: translate(-11px, 20.5px); }
+  .pt-label.lbl-l { transform: translate(11px, 20.5px); }
   .map-axis { font-size: 0.6875rem; }
+  /* bottom-right corner is occupied by the Research label on phones */
+  .map-axis-x {
+    right: auto;
+    left: calc(32 / 720 * 100% + 8px);
+  }
 
   .foot-clock { display: none; }
 }

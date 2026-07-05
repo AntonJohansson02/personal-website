@@ -187,7 +187,7 @@
       sq.setAttribute("height", 9);
 
       const lbl = document.createElementNS(NS, "text");
-      lbl.setAttribute("class", "pt-label");
+      lbl.setAttribute("class", `pt-label ${left ? "lbl-l" : "lbl-r"}`);
       lbl.setAttribute("x", left ? X(p.x) - 11 : X(p.x) + 11);
       lbl.setAttribute("y", Y(p.y) + 3.5);
       lbl.setAttribute("text-anchor", left ? "end" : "start");
