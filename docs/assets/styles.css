@@ -20,6 +20,12 @@
   --c6: #0086a3; /* teal        */
   --c7: #d97b00; /* amber       */
 
+  /* profile categories */
+  --experience: #2431f0; /* blue   */
+  --leadership: #008f52; /* green  */
+  --education: #d97b00; /* orange  */
+  --research: #7526e8; /* purple   */
+
   --edge: clamp(12px, 4vw, 52px);
   --pad: calc(var(--edge) + clamp(18px, 4vw, 56px));
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;

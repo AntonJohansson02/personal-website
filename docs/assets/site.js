@@ -96,16 +96,23 @@
 
   /* ---------- profile map ---------- */
 
+  const CATEGORY_COLORS = Object.freeze({
+    experience: "var(--experience)",
+    leadership: "var(--leadership)",
+    education: "var(--education)",
+    research: "var(--research)",
+  });
+
   const MAP_POINTS = [
-    { row: "row-az", name: "AstraZeneca", short: "AstraZeneca", detail: "Associate AI Engineer Intern · 2025–26", x: 88, y: 34, color: "var(--c1)" },
-    { row: "row-sas", name: "SAS Institute", short: "SAS", detail: "Technical Consultant Intern · 2025", x: 68, y: 56, color: "var(--c2)" },
-    { row: "row-volvo", name: "Volvo Cars", short: "Volvo", detail: "Supply Chain Coordinator · 2022–24", x: 36, y: 62, color: "var(--c3)" },
-    { row: "row-chalmers", name: "Chalmers", short: "Chalmers", detail: "M.Sc. Data Science & AI · 2021–27", x: 62, y: 46, color: "var(--c4)" },
-    { row: "row-tsinghua", name: "Tsinghua", short: "Tsinghua", detail: "Exchange, Computer Science · 2024–25", x: 84, y: 22, color: "var(--c5)", labelSide: "left" },
-    { row: "row-case", name: "Chalmers Case Group", short: "Case Group", detail: "President · 2023–24", x: 18, y: 88, color: "var(--c4)" },
-    { row: "row-times", name: "TIMES Case Competition", short: "TIMES", detail: "3rd of 350 teams · 2024", x: 30, y: 84, color: "var(--c3)" },
-    { row: "row-research", name: "LLM Fine-Tuning Research", short: "Research", detail: "Publication, Tsinghua · 2025", x: 94, y: 18, color: "var(--c6)" },
-    { row: "row-thesis", name: "Cross-Border M&As", short: "M&A Thesis", detail: "Bachelor thesis · 2024", x: 26, y: 72, color: "var(--c1)" },
+    { row: "row-az", category: "experience", name: "AstraZeneca", short: "AstraZeneca", detail: "Associate AI Engineer Intern · 2025–26", x: 88, y: 34 },
+    { row: "row-sas", category: "experience", name: "SAS Institute", short: "SAS", detail: "Technical Consultant Intern · 2025", x: 68, y: 56 },
+    { row: "row-volvo", category: "experience", name: "Volvo Cars", short: "Volvo", detail: "Supply Chain Coordinator · 2022–24", x: 36, y: 62 },
+    { row: "row-chalmers", category: "education", name: "Chalmers", short: "Chalmers", detail: "M.Sc. Data Science & AI · 2021–27", x: 62, y: 46 },
+    { row: "row-tsinghua", category: "education", name: "Tsinghua", short: "Tsinghua", detail: "Exchange, Computer Science · 2024–25", x: 84, y: 22, labelSide: "left" },
+    { row: "row-case", category: "leadership", name: "Chalmers Case Group", short: "Case Group", detail: "President · 2023–24", x: 18, y: 88 },
+    { row: "row-times", category: "leadership", name: "TIMES Case Competition", short: "TIMES", detail: "3rd of 350 teams · 2024", x: 30, y: 84 },
+    { row: "row-research", category: "research", name: "LLM Fine-Tuning Research", short: "Research", detail: "Publication, Tsinghua · 2025", x: 94, y: 18 },
+    { row: "row-thesis", category: "research", name: "Cross-Border M&As", short: "M&A Thesis", detail: "Bachelor thesis · 2024", x: 26, y: 72 },
   ];
 
   const mapPoints = document.querySelector(".js-map-points");
@@ -122,6 +129,7 @@
     const HINT = readout.textContent;
 
     const activate = (p) => {
+      const color = CATEGORY_COLORS[p.category];
       xhX.setAttribute("x1", 32);
       xhX.setAttribute("y1", Y(p.y));
       xhX.setAttribute("x2", X(p.x));
@@ -130,10 +138,10 @@
       xhY.setAttribute("y1", 412);
       xhY.setAttribute("x2", X(p.x));
       xhY.setAttribute("y2", Y(p.y));
-      xhX.style.stroke = p.color;
-      xhY.style.stroke = p.color;
+      xhX.style.stroke = color;
+      xhY.style.stroke = color;
       xhair.style.opacity = "1";
-      swatch.style.setProperty("--sw", p.color);
+      swatch.style.setProperty("--sw", color);
       readout.textContent = `${p.name} · ${p.detail}`;
       cap.classList.add("live");
     };
@@ -161,12 +169,13 @@
     };
 
     MAP_POINTS.forEach((p, i) => {
+      const color = CATEGORY_COLORS[p.category];
       const g = document.createElementNS(NS, "g");
       g.setAttribute("class", "pt");
       g.setAttribute("tabindex", "0");
       g.setAttribute("role", "button");
       g.setAttribute("aria-label", `${p.name}, ${p.detail}. Activate to jump to that row.`);
-      g.style.setProperty("--pc", p.color);
+      g.style.setProperty("--pc", color);
       g.style.setProperty("--i", i);
 
       const left = p.labelSide === "left";
