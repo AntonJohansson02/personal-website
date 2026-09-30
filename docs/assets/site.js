@@ -56,6 +56,9 @@
     const title = head.querySelector(".title");
     if (title) {
       head.addEventListener("mouseenter", () => scramble(title, 420));
+      head.addEventListener("focus", () => {
+        if (head.matches(":focus-visible")) scramble(title, 420);
+      });
     }
   });
 
@@ -217,6 +220,172 @@
       mapPoints.appendChild(g);
     });
   }
+
+  /* ---------- theme toggle ---------- */
+
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeBtn = document.querySelector(".js-theme");
+  const themeLabel = document.querySelector(".js-theme-label");
+
+  const isDark = () => (root.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const dark = isDark();
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeLabel.dataset.text = dark ? "Light" : "Dark";
+    themeLabel.textContent = themeLabel.dataset.text;
+  };
+
+  const toggleTheme = () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
+    // browser chrome follows the chosen theme, not the system one
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.content = next === "dark" ? "#131310" : "#f6f4ee";
+    });
+    syncThemeBtn();
+    scramble(themeLabel, 420);
+  };
+
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener("click", toggleTheme);
+    themeBtn.addEventListener("mouseenter", () => scramble(themeLabel, 420));
+    systemDark.addEventListener("change", syncThemeBtn);
+  }
+
+  /* ---------- keyboard shortcuts ---------- */
+
+  const rows = [...document.querySelectorAll(".entry-head")];
+  const topbar = document.querySelector(".topbar");
+  const topbarH = () => (topbar ? topbar.offsetHeight : 0);
+
+  // "[03]" in a section header -> key "3"
+  const sectionByKey = {};
+  document.querySelectorAll("section.index[id]").forEach((s) => {
+    const num = s.querySelector(".s-num");
+    if (num) sectionByKey[String(parseInt(num.textContent.replace(/\D/g, ""), 10))] = s;
+  });
+
+  const focusRow = (row) => {
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  };
+
+  // from a focused row step by one; from a section heading (after a number
+  // jump) continue in document order; otherwise start from what's on screen
+  const stepRow = (dir) => {
+    const active = document.activeElement;
+    const cur = rows.indexOf(active);
+    if (cur !== -1) {
+      const next = rows[cur + dir];
+      if (next) focusRow(next);
+      return;
+    }
+    let target;
+    if (active && active.matches(".index-head h2")) {
+      const after = (r) => active.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING;
+      target = dir > 0 ? rows.find(after) : [...rows].reverse().find((r) => !after(r));
+    } else {
+      const top = topbarH();
+      target = dir > 0
+        ? rows.find((r) => r.getBoundingClientRect().top >= top)
+        : [...rows].reverse().find((r) => r.getBoundingClientRect().bottom <= window.innerHeight);
+    }
+    if (target) focusRow(target);
+  };
+
+  const jumpToSection = (section) => {
+    section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    // move focus with the view so Tab and J continue from here
+    const heading = section.querySelector(".index-head h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+  };
+
+  /* shortcuts panel: a non-modal dialog that takes focus when opened and
+     hands it back to whatever opened it */
+  const keysPanel = document.getElementById("keys");
+  const keysOpeners = document.querySelectorAll(".js-keys-open");
+  const keysSwitch = document.querySelector(".js-keys-switch");
+  let keysReturn = null;
+
+  const setKeys = (open) => {
+    if (!keysPanel || keysPanel.hidden === !open) return;
+    if (open) keysReturn = document.activeElement;
+    keysPanel.hidden = !open;
+    keysOpeners.forEach((b) => b.setAttribute("aria-expanded", String(open)));
+    if (open) {
+      keysPanel.querySelector("button").focus();
+    } else if (keysPanel.contains(document.activeElement) || document.activeElement === document.body) {
+      const back = keysReturn && keysReturn.isConnected && keysReturn !== document.body ? keysReturn : null;
+      if (back) back.focus({ preventScroll: true });
+      else document.activeElement.blur();
+    }
+  };
+  keysOpeners.forEach((b) => b.addEventListener("click", () => setKeys(keysPanel.hidden)));
+  document.querySelectorAll(".js-keys-close").forEach((b) => {
+    b.addEventListener("click", () => setKeys(false));
+  });
+
+  /* single-key shortcuts can be switched off (WCAG 2.1.4), e.g. for
+     speech-input users; the choice is remembered */
+  let shortcutsOn = true;
+  try { shortcutsOn = localStorage.getItem("shortcuts") !== "off"; } catch (e) { /* storage blocked */ }
+
+  const syncShortcuts = () => {
+    if (keysSwitch) {
+      keysSwitch.setAttribute("aria-pressed", String(shortcutsOn));
+      keysSwitch.textContent = shortcutsOn ? "On" : "Off";
+    }
+    keysOpeners.forEach((b) => {
+      b.textContent = shortcutsOn ? "Press ? for shortcuts" : "Shortcuts: off";
+    });
+  };
+  if (keysSwitch) {
+    keysSwitch.addEventListener("click", () => {
+      shortcutsOn = !shortcutsOn;
+      try { localStorage.setItem("shortcuts", shortcutsOn ? "on" : "off"); } catch (e) { /* storage blocked */ }
+      syncShortcuts();
+    });
+  }
+  syncShortcuts();
+
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+
+    // Escape always closes the panel, even with shortcuts off
+    if (e.key === "Escape" && keysPanel && !keysPanel.hidden) {
+      setKeys(false);
+      e.preventDefault();
+      return;
+    }
+
+    if (!shortcutsOn) return;
+    const t = e.target;
+    if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+
+    const k = e.key;
+    if (k === "j" || k === "J") {
+      stepRow(1);
+    } else if (k === "k" || k === "K") {
+      stepRow(-1);
+    } else if (sectionByKey[k]) {
+      jumpToSection(sectionByKey[k]);
+    } else if ((k === "t" || k === "T") && themeBtn) {
+      toggleTheme();
+    } else if (k === "?" && keysPanel) {
+      setKeys(keysPanel.hidden);
+    } else {
+      return;
+    }
+    e.preventDefault();
+  });
 
   /* ---------- live clock (Gothenburg) ---------- */
 

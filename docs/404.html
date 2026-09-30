@@ -9,7 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/styles.css?v=5">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/assets/styles.css?v=8">
   </head>
   <body>
     <div class="frame" aria-hidden="true"></div>
@@ -19,6 +26,6 @@
       <h1 data-scramble>Page not found</h1>
       <p class="lede">This index has no such row. <a href="/">Back to the sheet</a>.</p>
     </main>
-    <script src="/assets/site.js?v=5" defer></script>
+    <script src="/assets/site.js?v=7" defer></script>
   </body>
 </html>

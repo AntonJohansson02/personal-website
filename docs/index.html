@@ -12,7 +12,14 @@
     <meta property="og:description" content="I build AI systems and the business case around them. M.Sc. Data Science and AI at Chalmers, currently deploying AI agents at AstraZeneca.">
     <meta property="og:url" content="https://workbyanton.com/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://workbyanton.com/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Anton Johansson — AI Engineering × Business Strategy. I build AI systems and the business case around them.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://workbyanton.com/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Anton Johansson — AI Engineering × Business Strategy. I build AI systems and the business case around them.">
     <meta name="twitter:title" content="Anton Johansson · AI Engineering × Business Strategy">
     <meta name="twitter:description" content="I build AI systems and the business case around them. M.Sc. Data Science and AI at Chalmers, currently deploying AI agents at AstraZeneca.">
     <link rel="canonical" href="https://workbyanton.com/">
@@ -20,7 +27,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/styles.css?v=6">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131310" media="(prefers-color-scheme: dark)">
+    <script>
+      // apply a saved theme before first paint to avoid a flash, and point
+      // the browser chrome color at it instead of the system preference
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.dataset.theme = t;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = t === "dark" ? "#131310" : "#f6f4ee";
+          });
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/assets/styles.css?v=8">
   </head>
   <body>
     <div class="frame" aria-hidden="true"></div>
@@ -29,13 +52,18 @@
     <header class="topbar">
       <div class="wrap topbar-in">
         <a class="brand" href="#top" data-scramble-hover>Anton Johansson</a>
-        <nav class="nav" aria-label="Sections">
-          <a href="#work" data-scramble-hover style="--pop:var(--experience)">Work</a>
-          <a href="#leadership" class="nav-xtra" data-scramble-hover style="--pop:var(--leadership)">Leadership</a>
-          <a href="#research" class="nav-xtra" data-scramble-hover style="--pop:var(--research)">Research</a>
-          <a href="#about" data-scramble-hover style="--pop:var(--c7)">About</a>
-          <a href="#contact" data-scramble-hover style="--pop:var(--c5)">Contact</a>
-        </nav>
+        <div class="topbar-end">
+          <nav class="nav" aria-label="Sections">
+            <a href="#work" data-scramble-hover style="--pop:var(--experience)">Work</a>
+            <a href="#leadership" class="nav-xtra" data-scramble-hover style="--pop:var(--leadership)">Leadership</a>
+            <a href="#research" class="nav-xtra" data-scramble-hover style="--pop:var(--research)">Research</a>
+            <a href="#about" data-scramble-hover style="--pop:var(--c7)">About</a>
+            <a href="#contact" data-scramble-hover style="--pop:var(--c5)">Contact</a>
+          </nav>
+          <button class="theme-toggle js-theme" type="button" aria-label="Dark mode" aria-pressed="false">
+            <span class="js-theme-label">Dark</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -458,10 +486,29 @@
       <div class="wrap foot-in">
         <span class="micro">© 2026 Anton Johansson</span>
         <span class="micro foot-clock">Gothenburg · <span class="js-clock">--:--:--</span></span>
+        <button class="micro foot-keys js-keys-open" type="button" aria-controls="keys">Press ? for shortcuts</button>
         <a class="micro" href="#top" data-scramble-hover>Back to top ↑</a>
       </div>
     </footer>
 
-    <script src="/assets/site.js?v=6" defer></script>
+    <div class="keys" id="keys" role="dialog" aria-label="Keyboard shortcuts" hidden>
+      <p class="micro keys-head">
+        <span>Shortcuts</span>
+        <button class="keys-x js-keys-close" type="button" aria-label="Close shortcuts">Esc ×</button>
+      </p>
+      <dl>
+        <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous row</dd></div>
+        <div><dt><kbd>↵</kbd></dt><dd>Open / close row</dd></div>
+        <div><dt><kbd>0</kbd>–<kbd>6</kbd></dt><dd>Jump to section</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Toggle dark mode</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show / hide shortcuts</dd></div>
+      </dl>
+      <p class="micro keys-foot">
+        <span id="keys-switch-label">Single-key shortcuts</span>
+        <button class="keys-switch js-keys-switch" type="button" aria-pressed="true" aria-labelledby="keys-switch-label">On</button>
+      </p>
+    </div>
+
+    <script src="/assets/site.js?v=7" defer></script>
   </body>
 </html>
