@@ -17,10 +17,18 @@ publishing.
 After GitHub publishes the site, it will be available at:
 
 ```text
-https://antonjohansson02.github.io/personal-website/
+https://workbyanton.com/
 ```
 
 GitHub says Pages changes can take a few minutes to publish after a push.
+
+### Custom domain
+
+The site is served from `workbyanton.com` (see `docs/CNAME`). In **Settings** -> **Pages**, set
+**Custom domain** to `workbyanton.com` and enable **Enforce HTTPS**. DNS at Cloudflare needs
+`A` records for the apex pointing to GitHub Pages (185.199.108.153, .109.153, .110.153,
+.111.153), set to **DNS only** (grey cloud). The old
+`antonjohansson02.github.io/personal-website/` URL then 301-redirects to the custom domain.
 
 ## Structure
 
